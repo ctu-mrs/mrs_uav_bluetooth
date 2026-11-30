@@ -16,10 +16,9 @@ ARCH=$(dpkg-architecture -qDEB_HOST_ARCH) ;
 ###################################
 
 # selection of BlueZ and ELL versions
-BLUEZ_VERSION=5.87 ;
+BLUEZ_VERSION=5.88 ;
 ELL_VERSION=0.83 ;
-# Keep the BlueZ package version at 5.87 and include the audited Mesh changes
-# in that package selection.
+# Include the audited Mesh changes under the upstream BlueZ version.
 PACKAGE_VERSION="${BLUEZ_VERSION}" ;
 PATCH_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/patches" ;
 OUTPUT_DIR="$(pwd)" ;

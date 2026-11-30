@@ -16,7 +16,7 @@ DEB_HOST_MULTIARCH=$(dpkg-architecture -qDEB_HOST_MULTIARCH) ;
 ###################################
 
 # selection of sdbus-cpp version
-SDBUS_VERSION=2.3.1 ;
+SDBUS_VERSION=2.4.0 ;
 
 # This custom package explicitly replaces the distribution package while using
 # an independent name for ordinary distribution update resolution.
