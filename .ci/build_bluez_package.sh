@@ -35,9 +35,20 @@ apt-get -y install git checkinstall libasound2-dev ;
 # apt-get -y build-dep bluez ; # this installs packages obtained by: apt-cache showsrc bluez | grep ^Build-Depends
 apt-get -y satisfy "debhelper (>= 9), autotools-dev, dh-autoreconf, flex, bison, libdbus-glib-1-dev, libglib2.0-dev (>= 2.28), libcap-ng-dev, udev, libudev-dev, libreadline-dev, libical-dev, check (>= 0.9.8-1.1), systemd, libsystemd-dev, dh-systemd (>= 1.5), libebook1.2-dev (>= 3.12)" ;
 
+# clone with up to 3 attempts: git.kernel.org is sometimes unreachable from the CI
+# runners (each failed attempt already waits ~135 s for the connection)
+clone_with_retry() {
+    for attempt in 1 2 3; do
+        git clone "$@" && return 0 ;
+        echo "$0: git clone $1 failed (attempt $attempt/3)" ;
+        [ $attempt -lt 3 ] && sleep 10 ;
+    done
+    return 1 ;
+}
+
 # clone the bluez and ell repositories
-git clone https://github.com/bluez/bluez.git --branch $BLUEZ_VERSION --depth 1 ;
-git clone https://git.kernel.org/pub/scm/libs/ell/ell.git --branch $ELL_VERSION --depth 1 ;
+clone_with_retry https://github.com/bluez/bluez.git --branch $BLUEZ_VERSION --depth 1 ;
+clone_with_retry https://git.kernel.org/pub/scm/libs/ell/ell.git --branch $ELL_VERSION --depth 1 ;
 
 # enter the bluez directory
 cd bluez ;
