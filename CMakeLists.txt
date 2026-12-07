@@ -142,10 +142,10 @@ target_include_directories(${PROJECT_NAME}_util PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
-ament_target_dependencies(${PROJECT_NAME}_util
-  rclcpp
-  std_msgs
-  builtin_interfaces
+target_link_libraries(${PROJECT_NAME}_util
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
+  ${builtin_interfaces_TARGETS}
 )
 
 # =====================================================================
@@ -165,10 +165,10 @@ target_link_libraries(${PROJECT_NAME}_config
   ${PROJECT_NAME}_util
   yaml-cpp::yaml-cpp
 )
-ament_target_dependencies(${PROJECT_NAME}_config
-  rclcpp
-  std_msgs
-  builtin_interfaces
+target_link_libraries(${PROJECT_NAME}_config
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
+  ${builtin_interfaces_TARGETS}
 )
 
 # =====================================================================
@@ -187,13 +187,13 @@ target_include_directories(${PROJECT_NAME}_bridge PUBLIC
 target_link_libraries(${PROJECT_NAME}_bridge
   ${PROJECT_NAME}_util
 )
-ament_target_dependencies(${PROJECT_NAME}_bridge
-  rclcpp
-  rcpputils
-  builtin_interfaces
-  nav_msgs
-  rosidl_runtime_cpp
-  rosidl_typesupport_introspection_cpp
+target_link_libraries(${PROJECT_NAME}_bridge
+  rclcpp::rclcpp
+  rcpputils::rcpputils
+  ${builtin_interfaces_TARGETS}
+  ${nav_msgs_TARGETS}
+  rosidl_runtime_cpp::rosidl_runtime_cpp
+  rosidl_typesupport_introspection_cpp::rosidl_typesupport_introspection_cpp
 )
 
 # =====================================================================
@@ -217,8 +217,8 @@ target_link_libraries(${PROJECT_NAME}_bluez
   ${PROJECT_NAME}_util
   SDBusCpp::sdbus-c++
 )
-ament_target_dependencies(${PROJECT_NAME}_bluez
-  rclcpp
+target_link_libraries(${PROJECT_NAME}_bluez
+  rclcpp::rclcpp
 )
 
 # =====================================================================
@@ -239,7 +239,7 @@ target_link_libraries(${PROJECT_NAME}_mesh
   ${PROJECT_NAME}_bluez
   SDBusCpp::sdbus-c++
 )
-ament_target_dependencies(${PROJECT_NAME}_mesh rclcpp)
+target_link_libraries(${PROJECT_NAME}_mesh rclcpp::rclcpp)
 
 # =====================================================================
 # Serial transport / SSH library
@@ -258,8 +258,8 @@ target_link_libraries(${PROJECT_NAME}_serial
 if(UTIL_LIBRARY)
   target_link_libraries(${PROJECT_NAME}_serial ${UTIL_LIBRARY})
 endif()
-ament_target_dependencies(${PROJECT_NAME}_serial
-  rclcpp
+target_link_libraries(${PROJECT_NAME}_serial
+  rclcpp::rclcpp
 )
 
 # =====================================================================
@@ -287,8 +287,8 @@ target_link_libraries(${PROJECT_NAME}_gatt
   yaml-cpp::yaml-cpp
   SDBusCpp::sdbus-c++
 )
-ament_target_dependencies(${PROJECT_NAME}_gatt
-  rclcpp
+target_link_libraries(${PROJECT_NAME}_gatt
+  rclcpp::rclcpp
 )
 
 # =====================================================================
@@ -305,8 +305,8 @@ target_include_directories(${PROJECT_NAME}_network PUBLIC
 target_link_libraries(${PROJECT_NAME}_network
   yaml-cpp::yaml-cpp
 )
-ament_target_dependencies(${PROJECT_NAME}_network
-  rclcpp
+target_link_libraries(${PROJECT_NAME}_network
+  rclcpp::rclcpp
 )
 
 # =====================================================================
@@ -330,8 +330,8 @@ target_link_libraries(${PROJECT_NAME}_ros
   ${PROJECT_NAME}_gatt
   ${PROJECT_NAME}_network
 )
-ament_target_dependencies(${PROJECT_NAME}_ros
-  rclcpp std_msgs std_srvs nav_msgs rcl_interfaces
+target_link_libraries(${PROJECT_NAME}_ros
+  rclcpp::rclcpp ${std_msgs_TARGETS} ${std_srvs_TARGETS} ${nav_msgs_TARGETS} ${rcl_interfaces_TARGETS}
 )
 
 # =====================================================================
@@ -353,8 +353,8 @@ target_link_libraries(${PROJECT_NAME}_peer
   ${PROJECT_NAME}_gatt
   ${PROJECT_NAME}_bridge
 )
-ament_target_dependencies(${PROJECT_NAME}_peer
-  rclcpp std_msgs
+target_link_libraries(${PROJECT_NAME}_peer
+  rclcpp::rclcpp ${std_msgs_TARGETS}
 )
 
 # =====================================================================
@@ -377,8 +377,8 @@ target_link_libraries(${PROJECT_NAME}_bridge_mgr
   ${PROJECT_NAME}_bluez
   ${PROJECT_NAME}_gatt
 )
-ament_target_dependencies(${PROJECT_NAME}_bridge_mgr
-  rclcpp std_msgs nav_msgs rcpputils rosidl_runtime_cpp rosidl_typesupport_introspection_cpp
+target_link_libraries(${PROJECT_NAME}_bridge_mgr
+  rclcpp::rclcpp ${std_msgs_TARGETS} ${nav_msgs_TARGETS} rcpputils::rcpputils rosidl_runtime_cpp::rosidl_runtime_cpp rosidl_typesupport_introspection_cpp::rosidl_typesupport_introspection_cpp
 )
 
 # =====================================================================
@@ -429,8 +429,8 @@ target_link_libraries(service_node
   ${PROJECT_NAME}_peer
   ${cpp_typesupport_target}
 )
-ament_target_dependencies(service_node
-  rclcpp std_msgs std_srvs builtin_interfaces nav_msgs rcl_interfaces ament_index_cpp
+target_link_libraries(service_node
+  rclcpp::rclcpp ${std_msgs_TARGETS} ${std_srvs_TARGETS} ${builtin_interfaces_TARGETS} ${nav_msgs_TARGETS} ${rcl_interfaces_TARGETS} ament_index_cpp::ament_index_cpp
 )
 
 add_executable(user_node
@@ -445,8 +445,8 @@ target_link_libraries(user_node
   ${PROJECT_NAME}_config
   ${cpp_typesupport_target}
 )
-ament_target_dependencies(user_node
-  rclcpp std_msgs std_srvs builtin_interfaces ament_index_cpp
+target_link_libraries(user_node
+  rclcpp::rclcpp ${std_msgs_TARGETS} ${std_srvs_TARGETS} ${builtin_interfaces_TARGETS} ament_index_cpp::ament_index_cpp
 )
 
 add_executable(tui_node
@@ -465,8 +465,8 @@ target_link_libraries(tui_node
   ${PROJECT_NAME}_gatt
   ${cpp_typesupport_target}
 )
-ament_target_dependencies(tui_node
-  rclcpp
+target_link_libraries(tui_node
+  rclcpp::rclcpp
 )
 
 add_executable(mrs_uav_bluetooth_serial_proxy
@@ -493,8 +493,8 @@ target_include_directories(random_odometry_publisher PRIVATE
 target_link_libraries(random_odometry_publisher
   ${PROJECT_NAME}_util
 )
-ament_target_dependencies(random_odometry_publisher
-  rclcpp nav_msgs
+target_link_libraries(random_odometry_publisher
+  rclcpp::rclcpp ${nav_msgs_TARGETS}
 )
 
 # =====================================================================
