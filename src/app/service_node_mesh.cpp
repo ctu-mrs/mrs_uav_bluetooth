@@ -1382,7 +1382,9 @@ void ServiceNode::handle_mesh_network(
         } else if (action == "create" || action == "create_network") {
             mesh_app_->create_network(request->uuid);
         } else if (action == "import") {
-            const auto& uuid = request->uuid.empty() ? mesh_app_->uuid() : request->uuid;
+            // uint8[] is a std::vector before ROS 2 Lyrical and a rosidl::Buffer (convertible to std::vector) since
+            const std::vector<uint8_t>& uuid =
+                request->uuid.empty() ? mesh_app_->uuid() : static_cast<const std::vector<uint8_t>&>(request->uuid);
             mesh_app_->import_node(uuid, request->device_key, request->network_key,
                                    request->network_index, request->iv_update,
                                    request->key_refresh, request->iv_index,
@@ -1478,9 +1480,9 @@ void ServiceNode::handle_mesh_management(
         if (request->subnet != 0)
             scan_options.emplace("Subnet", sdbus::Variant{request->subnet});
         if (!request->filter.empty())
-            scan_options.emplace("Filter", sdbus::Variant{request->filter});
+            scan_options.emplace("Filter", sdbus::Variant{static_cast<const std::vector<uint8_t>&>(request->filter)});
         if (!request->extended.empty())
-            scan_options.emplace("Extended", sdbus::Variant{request->extended});
+            scan_options.emplace("Extended", sdbus::Variant{static_cast<const std::vector<uint8_t>&>(request->extended)});
 
         mesh::VariantMap node_options;
         if (request->seconds != 0)
