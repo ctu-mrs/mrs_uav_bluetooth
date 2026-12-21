@@ -54,8 +54,7 @@ if [ "${MRS_BLUEZ_SKIP_DEPENDENCIES:-0}" != "1" ] ; then
     apt-get -y satisfy "debhelper (>= 9), autotools-dev, dh-autoreconf, flex, bison, libdbus-glib-1-dev, libglib2.0-dev (>= 2.28), libcap-ng-dev, udev, libudev-dev, libreadline-dev, libical-dev, check (>= 0.9.8-1.1), systemd, libsystemd-dev, libebook1.2-dev (>= 3.12)" ;
 fi
 
-# clone with up to 3 attempts: git.kernel.org is sometimes unreachable from the CI
-# runners (each failed attempt already waits ~135 s for the connection)
+# clone with up to 3 attempts, for transient network failures on the CI runners
 clone_with_retry() {
     for attempt in 1 2 3; do
         git clone "$@" && return 0 ;
@@ -67,7 +66,8 @@ clone_with_retry() {
 
 # clone the bluez and ell repositories
 clone_with_retry https://github.com/bluez/bluez.git --branch $BLUEZ_VERSION --depth 1 ;
-clone_with_retry https://git.kernel.org/pub/scm/libs/ell/ell.git --branch $ELL_VERSION --depth 1 ;
+# ell from Google's mirror of git.kernel.org: git.kernel.org can time out for longer than all 3 attempts
+clone_with_retry https://kernel.googlesource.com/pub/scm/libs/ell/ell --branch $ELL_VERSION --depth 1 ;
 
 # Enter the BlueZ directory and apply the audited daemon fixes in order.
 # A changed upstream context fails the build and preserves the complete audited set.
